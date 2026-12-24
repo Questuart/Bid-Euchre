@@ -58,10 +58,8 @@ jobs:
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'pull_request' ||
-       (!(contains(github.event.pull_request.title, 'chore: update PR analytics dashboard') ||
-          startsWith(github.head_ref, 'chore/auto-dashboard')) &&
-        (needs.changes.outputs.code_changed == 'true' ||
-         needs.changes.outputs.notebooks_changed == 'true')))
+       needs.changes.outputs.code_changed == 'true' ||
+         needs.changes.outputs.notebooks_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -101,9 +99,7 @@ jobs:
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'pull_request' ||
-       (!(contains(github.event.pull_request.title, 'chore: update PR analytics dashboard') ||
-          startsWith(github.head_ref, 'chore/auto-dashboard')) &&
-        needs.changes.outputs.code_changed == 'true'))
+       needs.changes.outputs.code_changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -140,9 +136,7 @@ jobs:
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'pull_request' ||
-       (!(contains(github.event.pull_request.title, 'chore: update PR analytics dashboard') ||
-          startsWith(github.head_ref, 'chore/auto-dashboard')) &&
-        needs.changes.outputs.notebooks_changed == 'true'))
+       needs.changes.outputs.notebooks_changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -173,9 +167,7 @@ jobs:
     if: >-
       always() && !cancelled() &&
       (github.event_name != 'pull_request' ||
-       (!(contains(github.event.pull_request.title, 'chore: update PR analytics dashboard') ||
-          startsWith(github.head_ref, 'chore/auto-dashboard')) &&
-        needs.changes.outputs.code_changed == 'true')) &&
+       needs.changes.outputs.code_changed == 'true') &&
       contains(github.event.pull_request.labels.*.name, 'promotion')
     runs-on: ubuntu-latest
     steps:
@@ -209,11 +201,8 @@ jobs:
 
   # ── Required aggregation gate ─────────────────────────────────────
   # This non-matrix job preserves the required `tests` check context
-  # for normal PRs so branch protection needs no migration. Dashboard
-  # chore PRs publish their own lightweight required checks from the
-  # dashboard workflow because GITHUB_TOKEN-authored PRs do not trigger
-  # pull_request workflows. This job evaluates all upstream lane results
-  # and posts a single pass/fail status for the remaining PR types.
+  # so branch protection needs no migration. This job evaluates all upstream
+  # results and posts a single pass/fail status.
   #
   # Behavior:
   #   - if: always() ensures a status is posted even on docs-only PRs
@@ -221,11 +210,7 @@ jobs:
   #   - Passes when all upstreams are success or skipped
   tests:
     needs: [changes, checks, tests-shard, notebooks, promotion-gate]
-    if: >-
-      always() &&
-      (github.event_name != 'pull_request' ||
-       !(contains(github.event.pull_request.title, 'chore: update PR analytics dashboard') ||
-         startsWith(github.head_ref, 'chore/auto-dashboard')))
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Skip notice

@@ -15,10 +15,6 @@ eggs/
 .eggs/
 lib/
 lib64/
-# Exception: .claude/hooks/lib/ is the steward hook shared-library dir
-# (see .claude/hooks/lib/resolve-lane-id.sh). It is not a Python venv.
-!.claude/hooks/lib/
-!.claude/hooks/lib/**
 parts/
 sdist/
 var/
@@ -218,36 +214,12 @@ secrets.*
 CLAUDE.local.md
 .claude/settings.local.json
 
+# Leftover local state from the removed agent platform
+.claude/runtime/
+knowledge/
+
 # Playwright MCP artifacts (screenshots, snapshots, console logs)
 .playwright-mcp/
-
-# Autonomous review loop and agent ops runtime state
-# Ignore all runtime contents, but track README.md schema docs in metadata dirs.
-# Git requires un-ignoring parent dirs before un-ignoring children.
-.claude/runtime/*
-!.claude/runtime/README.md
-!.claude/runtime/worktree_registry/
-.claude/runtime/worktree_registry/*
-!.claude/runtime/worktree_registry/README.md
-!.claude/runtime/session_metadata/
-.claude/runtime/session_metadata/*
-!.claude/runtime/session_metadata/README.md
-!.claude/runtime/task_state/
-.claude/runtime/task_state/*
-!.claude/runtime/task_state/README.md
-!.claude/runtime/lane_status/
-.claude/runtime/lane_status/*
-!.claude/runtime/lane_status/README.md
-!.claude/runtime/lane_status/.gitignore
-
-# =============================================================================
-# Knowledge base (Primitive C — ADR 010 commit policy)
-# =============================================================================
-# Only promoted KB artifacts are committed. Inflow (archivist candidate
-# output) is session-local; promotion is the commit-triggering gate.
-# See plans/steward_platform/3_primitive_C/shaping.md §4.7 and ADR 010.
-knowledge/_candidates/
-knowledge/_scratch/
 
 # =============================================================================
 # Backup and temporary files

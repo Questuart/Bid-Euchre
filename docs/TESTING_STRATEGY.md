@@ -116,7 +116,7 @@ See `.claude/rules/deferred/05_rigor.md` for complete standards.
 
 ## References
 
-- `.claude/rules/15_testing_tiers.md` — Two-tier policy (authoritative)
+- `CLAUDE.md` — Which tests to run and when
 - `.claude/rules/deferred/05_rigor.md` — Statistical rigor standards
 - `docs/01_core/REPRODUCIBILITY.md` — Determinism contract
 - `docs/02_agent/AI_BOUNDARIES.md` — Agent validation requirements

@@ -1,4 +1,4 @@
-.PHONY: help sync ensure-venv repo-lint lint test check check-quiet check-gated notebook-sync notebook-check notebook-run notebook-run-full notebook-run-arc-d review-smoke review-quick review-full promotion-gate bid-train-teachers bid-eval-tiny bid-loop bidless-diagnostics docs-check browser-smoke
+.PHONY: help sync ensure-venv repo-lint lint test check check-quiet notebook-sync notebook-check notebook-run notebook-run-full notebook-run-arc-d promotion-gate bid-train-teachers bid-eval-tiny bid-loop bidless-diagnostics docs-check browser-smoke
 .DEFAULT_GOAL := help
 
 PYTHON ?= uv run python
@@ -20,7 +20,6 @@ help:
 	@echo "Gold path targets:"
 	@echo "  make check              - repo-lint + ruff + tests"
 	@echo "  make check-quiet        - full check, minimal output (logs to tmpfile)"
-	@echo "  make check-gated        - check-quiet with CPU-aware gate (load + semaphore)"
 	@echo "  make repo-lint          - repo linter (diff vs origin/main)"
 	@echo "  make lint               - ruff check ."
 	@echo "  make test               - pytest fast suite"
@@ -30,9 +29,6 @@ help:
 	@echo "  make notebook-run-full  - execute notebooks (QUICK mode, ~2-5min)"
 	@echo "  make notebook-run-arc-d - execute Arc D notebooks (SMOKE mode)"
 	@echo "  make browser-smoke      - Playwright browser smoke suite (requires: pip install playwright && playwright install chromium)"
-	@echo "  make review-smoke       - SMOKE test review infrastructure (~30s)"
-	@echo "  make review-quick       - QUICK test review infrastructure (~5min, needs Codex auth)"
-	@echo "  make review-full        - FULL test review infrastructure (~15min, needs Codex auth)"
 	@echo "  make docs-check         - docs freshness gate (path refs + script list)"
 	@echo "  make promotion-gate     - promotion CI gate (requires ARTIFACT_DIR + ROLLUP_JSON)"
 	@echo ""
@@ -79,13 +75,6 @@ check-quiet:
 		exit 1; \
 	fi
 
-# --- Gated check (CPU-aware gate + semaphore for fleet runs) ---
-# See scripts/internal/cpu_gate.sh for configuration env vars:
-#   CPU_GATE_MAX_LOAD, CPU_GATE_MAX_SLOTS, CPU_GATE_SLOT_DIR, etc.
-
-check-gated:
-	@bash scripts/internal/cpu_gate.sh $(MAKE) check-quiet
-
 notebook-sync:
 	@echo ">>> Jupytext sync (notebooks)"
 	$(PYTHON) -c "import glob, subprocess, sys; files=sorted(glob.glob('notebooks/**/*.ipynb', recursive=True)); sys.exit(0) if not files else None; cmd=[sys.executable, '-m', 'jupytext', '--sync', *files]; sys.exit(subprocess.call(cmd))"
@@ -112,18 +101,6 @@ ifdef NOTEBOOK
 else
 	PYTHONPATH=src $(PYTHON) scripts/run_notebooks.py --mode smoke --pattern "notebooks/arc_d/**/*.ipynb"
 endif
-
-review-smoke: ## SMOKE test review infrastructure (~30s)
-	@echo ">>> Review infrastructure SMOKE test"
-	PYTHONPATH=scripts/internal $(PYTHON) scripts/internal/test_review_infra.py --mode smoke
-
-review-quick: ## QUICK test review infrastructure (~5min, needs Codex auth)
-	@echo ">>> Review infrastructure QUICK test"
-	PYTHONPATH=scripts/internal $(PYTHON) scripts/internal/test_review_infra.py --mode quick
-
-review-full: ## FULL test review infrastructure (~15min, needs Codex auth)
-	@echo ">>> Review infrastructure FULL test"
-	PYTHONPATH=scripts/internal $(PYTHON) scripts/internal/test_review_infra.py --mode full
 
 docs-check:
 	@echo ">>> Docs freshness check"

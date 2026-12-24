@@ -1,3 +1,12 @@
+---
+paths:
+  - "notebooks/**"
+  - "docs/04_reports/**"
+  - "src/bid_euchre/analysis/**"
+  - "src/bid_euchre/diagnostics/**"
+  - "experiments/**"
+---
+
 # Rigor & Correctness Philosophy
 
 > **Core principle:** This repo prioritizes technical correctness and statistical rigor over accessibility, convenience, or ease of explanation.

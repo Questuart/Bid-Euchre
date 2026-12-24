@@ -778,7 +778,7 @@ class TestIsInfraPath:
         assert _is_infra_path(".claude/hooks/post-push-ci-check.sh") is True
 
     def test_scripts_internal_file(self):
-        assert _is_infra_path("scripts/internal/review_driver.py") is True
+        assert _is_infra_path("scripts/internal/run_rung.py") is True
 
     def test_makefile(self):
         assert _is_infra_path("Makefile") is True
@@ -859,7 +859,7 @@ class TestCheckInfraChangesRequireTests:
     def test_modified_scripts_internal_no_tests_violation(self):
         """Modified scripts/internal/ file without tests -> violation."""
         changed = [
-            ("M", "scripts/internal/review_driver.py"),
+            ("M", "scripts/internal/run_rung.py"),
         ]
         violations = check_infra_changes_require_tests(changed)
         assert len(violations) == 1
@@ -886,13 +886,13 @@ class TestCheckInfraChangesRequireTests:
         """Multiple modified infra files produce one violation."""
         changed = [
             ("M", ".github/workflows/ci.yml"),
-            ("M", "scripts/internal/review_driver.py"),
+            ("M", "scripts/internal/run_rung.py"),
             ("M", "Makefile"),
         ]
         violations = check_infra_changes_require_tests(changed)
         assert len(violations) == 1
         assert "ci.yml" in violations[0].message
-        assert "review_driver.py" in violations[0].message
+        assert "run_rung.py" in violations[0].message
 
     def test_mixed_add_and_modify_only_modify_triggers(self):
         """Mixed A + M: only modified files trigger the gate."""

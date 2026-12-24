@@ -816,7 +816,7 @@ Exploratory notebooks may be flagged but are not required to meet full rigor gat
 
 These are the **blessed canonical commands** for this repo. Run `make help` for the complete, up-to-date target list.
 
-**Authoritative sources:** `Makefile`, `docs/02_agent/AGENTS.md`, `.claude/CLAUDE.md`
+**Authoritative sources:** `Makefile`, `docs/02_agent/AGENTS.md`
 
 ### CI Validation
 
@@ -910,7 +910,7 @@ uv run python scripts/validate_configs.py
 **Do not treat this as ground truth.** Use the discovery commands in Phase 1.1 to determine actual counts and contents.
 
 **Authoritative sources:**
-- `.claude/CLAUDE.md` — Session entrypoint
+- `CLAUDE.md` — Session entrypoint
 - `docs/01_core/ARCHITECTURE.md` — Module structure
 
 ```

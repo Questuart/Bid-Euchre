@@ -1,3 +1,9 @@
+---
+paths:
+  - "docs/04_reports/**"
+  - "src/bid_euchre/arc_d_v2/**"
+---
+
 # Measurement Integrity — Deferral Cost Analysis
 
 > Subordinate to `05_rigor.md`. Rigor-policy blockers (sample size, missing CIs,
