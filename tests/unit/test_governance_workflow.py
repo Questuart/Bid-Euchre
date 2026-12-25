@@ -16,8 +16,6 @@ class TestGovernanceWorkflowStructure:
     def setup_method(self) -> None:
         self.workflow = yaml.safe_load(GOVERNANCE_WORKFLOW.read_text())
 
-    def test_governance_job_skips_dashboard_prs(self) -> None:
-        job = self.workflow["jobs"]["governance"]
-        job_if = str(job.get("if", ""))
-        assert "chore: update PR analytics dashboard" in job_if
-        assert "startsWith(github.head_ref, 'chore/auto-dashboard')" in job_if
+    def test_governance_job_always_runs(self) -> None:
+        """`governance` is a required check, so it must report on every PR."""
+        assert "if" not in self.workflow["jobs"]["governance"]

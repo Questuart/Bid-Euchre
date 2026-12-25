@@ -1,3 +1,9 @@
+---
+paths:
+  - "notebooks/**"
+  - "docs/04_reports/**"
+---
+
 # Notebook Boundary Rule
 
 > Notebooks are exploratory tools, not sources of truth for decisions.

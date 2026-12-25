@@ -1,3 +1,10 @@
+---
+paths:
+  - "src/**"
+  - "experiments/**"
+  - "scripts/**"
+---
+
 # Determinism Rules
 
 > **Authoritative source:** @docs/01_core/REPRODUCIBILITY.md

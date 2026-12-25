@@ -51,28 +51,12 @@ class TestCIWorkflowStructure:
         # Always runs (to post a status even on docs-only PRs)
         assert "always()" in str(tests_job.get("if", ""))
 
-    def test_dashboard_chore_prs_skip_ci_jobs(self) -> None:
-        """Dashboard chore PRs should be excluded from CI jobs."""
-        skip_marker = "chore: update PR analytics dashboard"
-        branch_marker = "startsWith(github.head_ref, 'chore/auto-dashboard')"
-
-        for job_name in (
-            "checks",
-            "tests-shard",
-            "notebooks",
-            "promotion-gate",
-            "tests",
-        ):
-            if_expr = str(self.jobs[job_name].get("if", ""))
-            assert skip_marker in if_expr, f"{job_name} missing skip marker"
-            assert branch_marker in if_expr, f"{job_name} missing branch marker"
-            # Non-PR events (push, schedule, workflow_dispatch) run
-            # unconditionally — the if condition must distinguish PR events
-            if job_name != "tests":
-                assert (
-                    "github.event_name != 'pull_request'" in if_expr
-                    or "github.event_name == 'push'" in if_expr
-                ), f"{job_name} missing event-type guard"
+    def test_no_pr_can_skip_ci_by_title_or_branch(self) -> None:
+        """A PR must not be able to avoid the checks by how it is named."""
+        for job_name, job in self.jobs.items():
+            if_expr = str(job.get("if", ""))
+            assert "pull_request.title" not in if_expr, job_name
+            assert "github.head_ref" not in if_expr, job_name
 
     def test_tests_shard_is_2_way_matrix(self) -> None:
         """tests-shard uses a 2-way matrix split via pytest-split."""

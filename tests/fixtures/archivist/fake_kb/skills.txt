@@ -1,2 +1,0 @@
-.claude/skills/active-skill
-.claude/skills/dead-skill

@@ -22,7 +22,7 @@ class TestIsInfraPath:
         assert is_infra_path(".claude/hooks/post-push-ci-check.sh") is True
 
     def test_scripts_internal(self):
-        assert is_infra_path("scripts/internal/review_driver.py") is True
+        assert is_infra_path("scripts/internal/run_rung.py") is True
 
     def test_makefile(self):
         assert is_infra_path("Makefile") is True
@@ -163,7 +163,7 @@ class TestCheck:
             "## Summary\nBig refactor",
             [
                 ".github/workflows/ci.yml",
-                "scripts/internal/review_driver.py",
+                "scripts/internal/run_rung.py",
                 "Makefile",
             ],
         )
